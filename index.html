@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Class SASS/SCSS - Comparativa</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="styles-compiled.css"> 
+    <style>
+        /* Estilos de layout para la comparativa */
+        body { font-family: sans-serif; display: flex; justify-content: space-around; padding: 20px; }
+        .container { width: 45%; padding: 10px; border: 1px solid #ccc; }
+        .container h2 { text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="container css-side">
+        <h2>Lado Izquierdo: CSS Tradicional</h2>
+        <div class="card css-card">
+            <h3>Componente de Notificación</h3>
+            <p>Este texto usa el color base. La tipografía es clara y legible.</p>
+            <div class="message success-message">
+                ¡Operación Exitosa! (Estilo basado en `.message`)
+            </div>
+            <a href="#" class="button primary-button">Botón Primario</a>
+        </div>
+    </div>
+
+    <div class="container scss-side">
+        <h2>Lado Derecho: SCSS Avanzado</h2>
+        <div class="card scss-card">
+            <h3>Componente de Notificación</h3>
+            <p>Este texto usa la variable \$color-texto. La tipografía es clara y legible.</p>
+            <div class="message warning-message">
+                ¡Operación de Advertencia! (Estilo basado en `%mensaje`)
+            </div>
+            <a href="#" class="button secondary-button">Botón Secundario</a>
+        </div>
+    </div>
+    
+</body>
+</html>

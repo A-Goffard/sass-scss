@@ -1,0 +1,56 @@
+.scss-card .warning-message {
+  padding: 10px;
+  border-radius: 5px;
+  margin: 0.625rem 0;
+  border: 1px solid;
+  font-size: 0.875rem;
+}
+
+.scss-card .warning-message {
+  padding: 10px;
+  border-radius: 5px;
+  margin: 0.625rem 0;
+  border: 1px solid;
+  font-size: 0.875rem;
+}
+
+.scss-side {
+  background-color: rgb(181.9539748954, 217.9372384937, 242.0460251046);
+}
+
+.scss-card {
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin-top: 0.9375rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.scss-card h3 {
+  color: #3498db;
+  margin-bottom: 10px;
+}
+.scss-card p {
+  color: #444;
+}
+.scss-card .warning-message {
+  background-color: #fcf8e3;
+  color: #8a6d3b;
+  border-color: #faebcc;
+}
+.scss-card .button.secondary-button {
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+  font-size: 0.875rem;
+}
+.scss-card .button.secondary-button:hover {
+  background-color: rgb(31.924, 141.576, 78.422);
+}
+.scss-card .button.secondary-button {
+  background-color: #2ecc71;
+  color: white;
+  border: 1px solid #2ecc71;
+  margin-top: 0.625rem;
+}
+
+/*# sourceMappingURL=styles.css.map */

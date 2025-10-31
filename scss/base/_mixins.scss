@@ -1,0 +1,32 @@
+// =======================================================
+// FUNCIONES (@function) - Lógica de cálculo
+// =======================================================
+@function toRem($px) {
+    @return $px / 16px * 1rem; // Convierte px a rem
+}
+
+// =======================================================
+// MIXINS (@mixin) - Bloque de código reutilizable
+// =======================================================
+@mixin button-base($color, $padding: 10px 15px) {
+    text-decoration: none;
+    padding: $padding;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    font-size: toRem(14px); 
+    
+    &:hover { 
+        background-color: darken($color, 15%); // Función integrada de Sass
+    }
+}
+
+// =======================================================
+// PLACEHOLDER (%mensaje) - Estilos para Herencia
+// =======================================================
+%mensaje-base {
+    padding: 10px;
+    border-radius: 5px;
+    margin: toRem(10px) 0;
+    border: 1px solid;
+    font-size: toRem(14px);
+}
