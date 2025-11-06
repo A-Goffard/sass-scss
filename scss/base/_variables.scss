@@ -1,7 +1,45 @@
-// Colores
-$color-principal: #3498db; // Nuevo color principal
-$color-secundario: #2ecc71;
-$color-texto: #444;
+@use "sass:color";
 
-// Medidas y Espaciado
-$padding-base: 20px;
+// Colores exactos del lado izquierdo
+$color-primary: #2b6ef6;
+$color-secondary: #2b6ef6;
+$color-text: #333;
+$color-text-muted: #666;
+
+// Añadida: variante clara del color primario usada en componentes
+$color-primary-light: color.scale($color-primary, $lightness: 45%);
+
+// Mensajes
+$msg-success-bg: #ecfbf0;
+$msg-success-color: #136f3b;
+$msg-success-border: #cff0d4;
+$msg-warning-bg: #fff8e6;
+$msg-warning-color: #6a4a00;
+$msg-warning-border: #ffe9a8;
+$msg-error-bg: #fff0f2;
+$msg-error-color: #8b1022;
+$msg-error-border: #f5c1ca;
+
+// Badges
+$badge-bg: #eef2ff;
+$badge-color: #2740a8;
+
+// Bordes y fondos
+$color-border: #e3e7ee;
+$color-border-light: #dfe7f8;
+$color-bg: #fff;
+$progress-bg: #eef3fb;
+$avatar-bg: #d9e6ff;
+
+// Espaciado (igual que el CSS)
+$spacing-base: 8px;
+$spacing-md: 12px;
+$spacing-lg: 14px;
+
+// Bordes
+$border-radius: 6px;
+$border-radius-lg: 999px;
+
+// Sombras
+$shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+$shadow-md: 0 6px 14px rgba($color-primary, 0.12);

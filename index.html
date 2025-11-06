@@ -1,41 +1,153 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Master Class SASS/SCSS - Comparativa</title>
-    <link rel="stylesheet" href="styles.css"> 
-    <link rel="stylesheet" href="styles-compiled.css"> 
-    <style>
-        /* Estilos de layout para la comparativa */
-        body { font-family: sans-serif; display: flex; justify-content: space-around; padding: 20px; }
-        .container { width: 45%; padding: 10px; border: 1px solid #ccc; }
-        .container h2 { text-align: center; }
-    </style>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Master Class SASS/SCSS - Comparativa</title>
+	<link rel="stylesheet" href="styles.css"> 
+	<link rel="stylesheet" href="styles-compiled.css"> 
 </head>
 <body>
 
     <div class="container css-side">
         <h2>Lado Izquierdo: CSS Tradicional</h2>
-        <div class="card css-card">
+
+        <div class="card">
             <h3>Componente de Notificación</h3>
-            <p>Este texto usa el color base. La tipografía es clara y legible.</p>
-            <div class="message success-message">
-                ¡Operación Exitosa! (Estilo basado en `.message`)
+            <p class="muted">Este texto usa reglas duplicadas y explícitas en CSS.</p>
+
+            <div class="message success-message">¡Operación Exitosa! (mensaje .message + .success-message)</div>
+            <div class="message warning-message">¡Atención! (mensaje .message + .warning-message)</div>
+            <div class="message error-message">¡Error! (mensaje .message + .error-message)</div>
+        </div>
+
+        <div class="card">
+            <h3>Botones</h3>
+            <div class="row">
+                <a href="#" class="button primary-button">Primario</a>
+                <a href="#" class="button secondary-button">Secundario</a>
+                <a href="#" class="button ghost-button">Ghost</a>
             </div>
-            <a href="#" class="button primary-button">Botón Primario</a>
+        </div>
+
+        <div class="card">
+            <h3>Formulario</h3>
+            <label>Nombre</label>
+            <input type="text" placeholder="Ej. María Pérez">
+            <div class="inline-fields">
+                <div>
+                    <label>Ciudad</label>
+                    <input type="text" placeholder="Ej. Bilbao">
+                </div>
+                <div>
+                    <label>País</label>
+                    <select>
+                        <option>España</option>
+                        <option>Francia</option>
+                    </select>
+                </div>
+            </div>
+            <button class="button primary-button">Enviar</button>
+        </div>
+
+        <div class="card">
+            <h3>Lista de ítems</h3>
+            <ul class="items">
+                <li>Elemento A <span class="badge">Nuevo</span></li>
+                <li>Elemento B <span class="badge">3</span></li>
+                <li>Elemento C <span class="badge">Hot</span></li>
+            </ul>
+            <div class="section-title">Progreso</div>
+            <div class="progress"><span style="width:50%"></span></div>
+
+            <div class="section-title">Paleta</div>
+            <div class="swatches">
+                <div class="sw" style="background:#2b6ef6"></div>
+                <div class="sw" style="background:#1f6feb"></div>
+                <div class="sw" style="background:#e6f0ff"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Tarjeta de Usuario</h3>
+            <div class="user">
+                <div class="avatar"></div>
+                <div class="meta">
+                    <div style="font-weight:700">Aintzane</div>
+                    <div class="muted">Estudiante · Frontend</div>
+                </div>
+            </div>
         </div>
     </div>
 
     <div class="container scss-side">
         <h2>Lado Derecho: SCSS Avanzado</h2>
-        <div class="card scss-card">
+
+        <div class="card">
             <h3>Componente de Notificación</h3>
-            <p>Este texto usa la variable \$color-texto. La tipografía es clara y legible.</p>
-            <div class="message warning-message">
-                ¡Operación de Advertencia! (Estilo basado en `%mensaje`)
+            <p class="muted">Este lado aplica estilos que serían resultado de variables, mixins y @extend en SCSS.</p>
+
+            <div class="message message--success">¡Operación Exitosa! (basado en %mensaje y .message--success)</div>
+            <div class="message message--warning">¡Atención! (basado en %mensaje y .message--warning)</div>
+            <div class="message message--error">¡Error! (basado en %mensaje y .message--error)</div>
+        </div>
+
+        <div class="card">
+            <h3>Botones</h3>
+            <div class="row">
+                <a href="#" class="button primary-button">Primario</a>
+                <a href="#" class="button secondary-button">Secundario</a>
+                <a href="#" class="button ghost-button">Ghost</a>
             </div>
-            <a href="#" class="button secondary-button">Botón Secundario</a>
+        </div>
+
+        <div class="card">
+            <h3>Formulario</h3>
+            <label>Nombre</label>
+            <input type="text" placeholder="Ej. María Pérez">
+            <div class="inline-fields">
+                <div>
+                    <label>Ciudad</label>
+                    <input type="text" placeholder="Ej. Bilbao">
+                </div>
+                <div>
+                    <label>País</label>
+                    <select>
+                        <option>España</option>
+                        <option>Francia</option>
+                    </select>
+                </div>
+            </div>
+            <button class="button primary-button">Enviar</button>
+        </div>
+
+        <div class="card">
+            <h3>Lista de ítems</h3>
+            <ul class="items">
+                <li>Elemento A <span class="badge">Nuevo</span></li>
+                <li>Elemento B <span class="badge">3</span></li>
+                <li>Elemento C <span class="badge">Hot</span></li>
+            </ul>
+            <div class="section-title">Progreso</div>
+            <div class="progress"><span style="width:70%"></span></div>
+
+            <div class="section-title">Paleta</div>
+            <div class="swatches">
+                <div class="sw" style="background:#2b6ef6"></div>
+                <div class="sw" style="background:#1f6feb"></div>
+                <div class="sw" style="background:#e6f0ff"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Tarjeta de Usuario</h3>
+            <div class="user">
+                <div class="avatar"></div>
+                <div class="meta">
+                    <div style="font-weight:700">Aintzane</div>
+                    <div class="muted">Estudiante · Frontend</div>
+                </div>
+            </div>
         </div>
     </div>
     

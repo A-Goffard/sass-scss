@@ -1,0 +1,167 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use "sass:color";
+
+.scss-side {
+  border-left: 4px solid color.adjust($color-primary, $alpha: -0.88); // Ajustado a 0.12 de opacidad
+
+  .card {
+    @include card;
+    
+    h3 { 
+      margin: 0 0 $spacing-base;
+      font-size: 1.05rem;
+    }
+
+    p { 
+      margin: 0 0 $spacing-md;
+      color: $color-text;
+    }
+  }
+
+  // Botones
+  .button {
+    @include button-base;
+
+    &.primary-button {
+      background: $color-primary;
+      color: white;
+      border-color: #2359d9;  // Color específico del borde
+      box-shadow: none;       // Eliminado el shadow para coincidir
+    }
+
+    &.secondary-button {
+      background: $color-bg;
+      color: $color-primary;
+      border-color: #d6e3ff;
+      box-shadow: inset 0 -2px 0 rgba(37,86,255,0.06); // Añadido shadow interior
+    }
+
+    &.ghost-button {
+      background: transparent;
+      color: #444;
+      border-color: #ccc;
+    }
+  }
+
+  // Mensajes
+  .message {
+    @extend %message-base;
+
+    &--success {
+      background: $msg-success-bg;
+      color: $msg-success-color;
+      border: 1px solid $msg-success-border;
+    }
+
+    &--warning {
+      background: $msg-warning-bg;
+      color: $msg-warning-color;
+      border: 1px solid $msg-warning-border;
+    }
+
+    &--error {
+      background: $msg-error-bg;
+      color: $msg-error-color;
+      border: 1px solid $msg-error-border;
+    }
+  }
+
+  // Formularios
+  label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: $spacing-base - 2px;
+  }
+
+  input[type="text"], select, textarea {
+    width: 100%;
+    padding: $spacing-base $spacing-md;
+    border: 1px solid color.adjust($color-border, $lightness: 2%);
+    border-radius: $border-radius;
+    box-sizing: border-box;
+    margin-bottom: $spacing-base + 2px;
+  }
+
+  .inline-fields {
+    display: flex;
+    gap: $spacing-base;
+    > * { flex: 1; }
+  }
+
+  // Listas y badges
+  .items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      padding: $spacing-base $spacing-md;
+      border-bottom: 1px dashed color.adjust($color-border, $lightness: 4%);
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+
+  .badge {
+    font-size: 0.8rem;
+    padding: 4px $spacing-base;
+    border-radius: $border-radius-lg;
+    background: $badge-bg;
+    color: $badge-color;
+  }
+
+  // Progress
+  .progress {
+    height: 10px;
+    background: $progress-bg;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    margin: $spacing-base 0 $spacing-md;
+
+    > span {
+      display: block;
+      height: 100%;
+      background: $color-primary;
+      width: 70%;
+    }
+  }
+
+  // Paleta de colores
+  .swatches {
+    display: flex;
+    gap: $spacing-base;
+    margin-top: $spacing-base;
+
+    .sw {
+      width: 36px;
+      height: 36px;
+      border-radius: $border-radius;
+      border: 1px solid color.adjust($color-border, $lightness: 4%);
+      
+      &:nth-child(1) { background: $color-secondary; }
+      &:nth-child(2) { background: $color-primary; }
+      &:nth-child(3) { background: $color-primary-light; }
+    }
+  }
+
+  // User card
+  .user {
+    display: flex;
+    gap: $spacing-md;
+    align-items: center;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: $avatar-bg;
+    display: inline-block;
+    flex: 0 0 48px;
+  }
+
+  .meta {
+    font-size: 0.9rem;
+  }
+}

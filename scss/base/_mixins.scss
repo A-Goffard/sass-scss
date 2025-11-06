@@ -1,32 +1,28 @@
-// =======================================================
-// FUNCIONES (@function) - Lógica de cálculo
-// =======================================================
-@function toRem($px) {
-    @return $px / 16px * 1rem; // Convierte px a rem
+@use 'variables' as *;
+
+@mixin button-base {
+  display: inline-block;
+  padding: $spacing-md;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: $spacing-base;
+  border: 1px solid transparent;
 }
 
-// =======================================================
-// MIXINS (@mixin) - Bloque de código reutilizable
-// =======================================================
-@mixin button-base($color, $padding: 10px 15px) {
-    text-decoration: none;
-    padding: $padding;
-    border-radius: 4px;
-    transition: background-color 0.3s;
-    font-size: toRem(14px); 
-    
-    &:hover { 
-        background-color: darken($color, 15%); // Función integrada de Sass
-    }
+@mixin card {
+  border: 1px solid $color-border;
+  padding: $spacing-lg;
+  border-radius: $border-radius;
+  margin-bottom: $spacing-lg;
+  background: $color-bg;
 }
 
-// =======================================================
-// PLACEHOLDER (%mensaje) - Estilos para Herencia
-// =======================================================
-%mensaje-base {
-    padding: 10px;
-    border-radius: 5px;
-    margin: toRem(10px) 0;
-    border: 1px solid;
-    font-size: toRem(14px);
+%message-base {
+  padding: $spacing-md;
+  border-radius: 4px;
+  margin-bottom: $spacing-base;
+  font-size: 0.95rem;
+  border: 1px solid;
 }

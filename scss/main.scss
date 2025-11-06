@@ -1,6 +1,3 @@
-// Configuración y variables primero
-@import 'base/variables';
-@import 'base/mixins'; 
-
-// Estilos de componentes
-@import 'components/card';
+@use 'base/variables';
+@use 'base/mixins';
+@use 'components/styles';
